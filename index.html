@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#121820">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Installation Management</title>
+<style>
+  :root {
+    --bg-dark: #121820;
+    --surface-dark: #1a222d;
+    --card-dark: #222d3b;
+    --input-bg: #0e131a;
+    --border-color: #334155;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-amber: #f59e0b;
+    --accent-amber-hover: #d97706;
+    --danger: #ef4444;
+    --success: #22c55e;
+    --info: #38bdf8;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    margin: 0;
+    padding: 0 0 84px 0;
+    line-height: 1.45;
+  }
+
+  /* Header */
+  header {
+    background: var(--surface-dark);
+    border-bottom: 2px solid var(--accent-amber);
+    padding: 12px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .header-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .vgs-badge {
+    background: var(--accent-amber);
+    color: #000;
+    font-weight: 900;
+    font-size: 0.78rem;
+    padding: 4px 7px;
+    border-radius: 5px;
+    letter-spacing: 0.5px;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: 0.2px;
+    line-height: 1.2;
+  }
+
+  .progress-pill {
+    background: var(--input-bg);
+    border: 1px solid var(--accent-amber);
+    color: var(--accent-amber);
+    font-weight: 700;
+    font-size: 0.76rem;
+    padding: 4px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Job Switcher Bar */
+  .job-bar {
+    background: var(--surface-dark);
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .job-bar select {
+    flex: 1;
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .btn-icon {
+    width: auto;
+    padding: 10px 14px;
+    margin: 0;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  /* Main Container & Tabs */
+  main {
+    padding: 14px 16px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .tab-panel {
+    display: none;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  /* Cards & Typography */
+  .card {
+    background: var(--card-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  }
+
+  h2 {
+    margin: 0 0 12px 0;
+    font-size: 1.05rem;
+    color: var(--accent-amber);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  h3 {
+    margin: 12px 0 8px 0;
+    font-size: 0.95rem;
+    color: var(--text-main);
+  }
+
+  label.field-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-top: 8px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="password"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 11px 12px;
+    margin: 0 0 8px 0;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: var(--input-bg);
+    color: var(--text-main);
+    font-size: 0.95rem;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent-amber);
+  }
+
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    margin: 6px 0;
+    border-radius: 6px;
+    background: var(--accent-amber);
+    color: #000;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background 0.15s;
+  }
+
+  button:hover {
+    background: var(--accent-amber-hover);
+  }
+
+  button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    background: #334155;
+    color: var(--text-main);
+  }
+
+  .btn-secondary:hover {
+    background: #475569;
+  }
+
+  .btn-danger {
+    background: var(--danger);
+    color: #fff;
+  }
+
+  .btn-success {
+    background: var(--success);
+    color: #000;
+  }
+
+  .btn-sm {
+    width: auto;
+    padding: 6px 10px;
+    font-size: 0.8rem;
+    margin: 0;
+  }
+
+  /* AI Scanner Status & Upload */
+  .upload-zone {
+    border: 2px dashed var(--accent-amber);
+    background: rgba(245, 158, 11, 0.06);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .upload-zone input[type="file"] {
+    display: none;
+  }
+
+  .status-box {
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    margin-top: 8px;
+    display: none;
+    word-break: break-word;
+  }
+
+  .status-box.info {
+    display: block;
+    background: rgba(56, 189, 248, 0.15);
+    border: 1px solid var(--info);
+    color: #bae6fd;
+  }
+
+  .status-box.success {
+    display: block;
+    background: rgba(34, 197, 94, 0.15);
+    border: 1px solid var(--success);
+    color: #bbf7d0;
+  }
+
+  .status-box.error {
+    display: block;
+    background: rgba(239, 68, 68, 0.18);
+    border: 1px solid var(--danger);
+    color: #fecaca;
+  }
+
+  /* Checklists & Unit Items */
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+
+  .checklist-item input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    margin-top: 2px;
+    accent-color: var(--accent-amber);
+    flex-shrink: 0;
+  }
+
+  .unit-details {
+    flex: 1;
+  }
+
+  .unit-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text-main);
+  }
+
+  .unit-meta {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .done-text {
+    text-decoration: line-through;
+    opacity: 0.6;
+  }
+
+  /* Photos */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .photo-card {
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .photo-card img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .photo-card .photo-footer {
+    padding: 6px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+  }
+
+  .badge {
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+  }
+
+  .badge-before { background: #3b82f6; color: #fff; }
+  .badge-after { background: var(--success); color: #000; }
+  .badge-Low { background: #475569; color: #fff; }
+  .badge-Medium { background: #eab308; color: #000; }
+  .badge-High { background: #f97316; color: #000; }
+  .badge-Critical { background: var(--danger); color: #fff; }
+
+  /* Deficiency Items */
+  .deficiency-item {
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 8px;
+  }
+
+  .def-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .def-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  /* Quick Contact Grid */
+  .contact-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+
+  .contact-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .contact-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .contact-link {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+
+  .link-call {
+    background: var(--success);
+    color: #000;
+  }
+
+  .link-sms {
+    background: var(--accent-amber);
+    color: #000;
+  }
+
+  /* Bottom Navigation */
+  nav.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--surface-dark);
+    border-top: 1px solid var(--border-color);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    z-index: 200;
+    height: 68px;
+  }
+
+  nav.bottom-nav button {
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: 0;
+    margin: 0;
+    padding: 4px 2px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border-top: 3px solid transparent;
+    min-width: 0;
+  }
+
+  nav.bottom-nav button.active {
+    color: var(--accent-amber);
+    border-top-color: var(--accent-amber);
+    background: rgba(245, 158, 11, 0.08);
+  }
+
+  .nav-icon {
+    font-size: 1.2rem;
+  }
+
+  /* In-Page Modal & Toast */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 500;
+  }
+  .modal-backdrop.open {
+    display: flex;
+  }
+  .modal-card {
+    background: var(--card-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 16px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+  }
+  .modal-card h3 {
+    margin: 0 0 10px 0;
+    color: var(--accent-amber);
+  }
+  .modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .toast {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--surface-dark);
+    color: var(--text-main);
+    border: 1px solid var(--accent-amber);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    z-index: 600;
+    display: none;
+    max-width: 90%;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+  }
+  .toast.show {
+    display: block;
+  }
+  .vgs-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 14px 0 8px 0;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .vgs-section-header:first-child {
+    margin-top: 2px;
+  }
+  .vgs-section-title {
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--accent-amber);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .btn-na {
+    background: var(--input-bg);
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    padding: 3px 8px;
+    font-size: 0.72rem;
+    border-radius: 4px;
+    width: auto;
+    margin: 0;
+    font-weight: 700;
+  }
+  .btn-na.active {
+    background: #475569;
+    color: #fff;
+    border-color: var(--accent-amber);
+  }
+  .vgs-section-na {
+    opacity: 0.5;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-title">
+    <span class="vgs-badge">VGS</span>
+    <h1>Installation Management</h1>
+  </div>
+  <div class="progress-pill" id="headerProgress">0% Done</div>
+</header>
+
+<div class="job-bar">
+  <select id="jobSwitcher" onchange="switchJob(this.value)"></select>
+  <button class="btn-icon" onclick="createNewJob()">+ Job</button>
+</div>
+
+<main>
+  <!-- TAB 1: JOB & AI SCANNER -->
+  <section id="tab-job" class="tab-panel active">
+    <div class="card">
+      <h2>AI Paperwork Scanner</h2>
+      <div class="upload-zone">
+        <p style="margin:0 0 10px 0; font-size:0.9rem; color:var(--text-muted);">
+          Select one or multiple photos/PDFs of the work order. The AI uses the <strong>Order Number</strong> as Work Order # and appends new units to your checklist.
+        </p>
+        <input type="file" id="paperworkInput" accept="image/*,application/pdf,.pdf" multiple onchange="handlePaperworkUpload(event)">
+        <button type="button" id="scanPaperworkBtn" onclick="document.getElementById('paperworkInput').click()">
+          Scan Paperwork (Photos / PDFs)
+        </button>
+        <label style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:8px; font-size:0.82rem; color:var(--text-muted); cursor:pointer;">
+          <input type="checkbox" id="appendUnitsToggle" checked style="width:auto; margin:0; accent-color:var(--accent-amber);">
+          <span>Keep &amp; append to existing units (for multi-page work orders)</span>
+        </label>
+      </div>
+      <div id="scannerStatus" class="status-box"></div>
+      <div id="inlineKeyBox" style="display:none; margin-top:10px; padding:10px; background:var(--input-bg); border:1px solid var(--accent-amber); border-radius:8px;">
+        <label class="field-label" style="margin-top:0;">Paste Google AI Studio Key (AIza...)</label>
+        <input type="password" id="inlineApiKeyInput" placeholder="AIza... or AQ..." style="margin-bottom:6px;">
+        <button type="button" class="btn-sm" style="width:100%;" onclick="saveInlineApiKey()">Save Key &amp; Continue</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Job Details</h2>
+      <div class="row-2">
+        <div>
+          <label class="field-label">Work Order # (Order #)</label>
+          <input type="text" id="workOrderNumber" placeholder="Order / WO #" oninput="updateCurrentJobField('workOrderNumber', this.value)">
+        </div>
+        <div>
+          <label class="field-label">Status</label>
+          <select id="jobStatus" onchange="updateCurrentJobField('status', this.value)">
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="field-label">Client / Project Name</label>
+      <input type="text" id="clientName" placeholder="Client Name" oninput="updateCurrentJobField('clientName', this.value)">
+
+      <label class="field-label">Site Address</label>
+      <input type="text" id="clientAddress" placeholder="Street Address, City" oninput="updateCurrentJobField('clientAddress', this.value)">
+
+      <div class="row-2">
+        <div>
+          <label class="field-label">Client Phone</label>
+          <input type="text" id="clientPhone" placeholder="613-555-0199" oninput="updateCurrentJobField('clientPhone', this.value)">
+        </div>
+        <div>
+          <label class="field-label">Total Units</label>
+          <input type="number" id="unitCount" placeholder="0" oninput="updateCurrentJobField('unitCount', this.value)">
+        </div>
+      </div>
+
+      <label class="field-label">Job Notes</label>
+      <textarea id="jobNotes" rows="2" placeholder="Access codes, site notes, special instructions..." oninput="updateCurrentJobField('notes', this.value)"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>Job Site Supplies</h2>
+      <div class="row-2">
+        <div>
+          <label class="field-label">Exterior Caulk</label>
+          <select id="supplyExtCaulk" onchange="updateSupply('extCaulk', this.value)">
+            <option value="White">White</option>
+            <option value="Black">Black</option>
+            <option value="Custom">Custom Color</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">2-3/4" Interior Trim</label>
+          <input type="text" id="supplyTrim" placeholder="Lengths / Count" oninput="updateSupply('trim', this.value)">
+        </div>
+      </div>
+      <div class="row-2">
+        <div>
+          <label class="field-label">Interior Sealant</label>
+          <input type="text" id="supplyIntSealant" placeholder="Tubes" oninput="updateSupply('intSealant', this.value)">
+        </div>
+        <div>
+          <label class="field-label">Low-Exp Foam</label>
+          <input type="text" id="supplyFoam" placeholder="Cans" oninput="updateSupply('foam', this.value)">
+        </div>
+      </div>
+      <div class="row-2">
+        <div>
+          <label class="field-label">Cedar Shims</label>
+          <input type="text" id="supplyShims" placeholder="Bundles" oninput="updateSupply('shims', this.value)">
+        </div>
+        <div>
+          <label class="field-label">Multi-Tool Blades</label>
+          <input type="text" id="supplyBlades" placeholder="Count" oninput="updateSupply('blades', this.value)">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: CHECKLISTS -->
+  <section id="tab-checklist" class="tab-panel">
+    <div class="card">
+      <h2>
+        <span>Window & Door Units</span>
+        <button class="btn-sm" onclick="addManualUnit()">+ Add Unit</button>
+      </h2>
+      <div id="unitChecklistContainer"></div>
+    </div>
+
+    <div class="card">
+      <h2>VGS Window Installation Final Checklist</h2>
+      <div id="vgsChecklistContainer"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: PHOTOS -->
+  <section id="tab-photos" class="tab-panel">
+    <div class="card">
+      <h2>
+        <span>Before &amp; After Photos</span>
+        <span id="photoCountBadge" style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">0 saved</span>
+      </h2>
+      <label class="field-label" style="margin-top:0;">Category</label>
+      <select id="photoCategory">
+        <option value="Before">Before Install</option>
+        <option value="After">After Install</option>
+      </select>
+      <input type="file" id="photoCameraInput" accept="image/*" capture="environment" style="display:none" onchange="handlePhotoUpload(event)">
+      <input type="file" id="photoInput" accept="image/*" multiple style="display:none" onchange="handlePhotoUpload(event)">
+      <div class="row-2">
+        <button type="button" style="margin:0" onclick="document.getElementById('photoCameraInput').click()">📷 Take Photo</button>
+        <button type="button" class="btn-secondary" style="margin:0" onclick="document.getElementById('photoInput').click()">🖼️ Upload Multiple</button>
+      </div>
+      <p style="font-size:0.8rem; color:var(--text-muted); margin:8px 0 0 0;">
+        Photos are compressed automatically so you can save multiple shots per job in browser storage.
+      </p>
+      <div id="photoGrid" class="photo-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: DEFICIENCIES -->
+  <section id="tab-deficiencies" class="tab-panel">
+    <div class="card">
+      <h2>Log Deficiency / Punch Item</h2>
+      <textarea id="newDefText" rows="2" placeholder="Describe missing screen, damaged sash, backorder trim..."></textarea>
+      <div class="row-2">
+        <select id="newDefSeverity">
+          <option value="Low">Low Severity</option>
+          <option value="Medium" selected>Medium Severity</option>
+          <option value="High">High Severity</option>
+          <option value="Critical">Critical Severity</option>
+        </select>
+        <button type="button" style="margin:0" onclick="addDeficiency()">Add Item</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Active Punch List</h2>
+      <div id="deficiencyList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: DISPATCH & SETTINGS -->
+  <section id="tab-dispatch" class="tab-panel">
+    <div class="card">
+      <h2>Quick Field Contacts</h2>
+
+      <div class="contact-row">
+        <div class="contact-info">
+          <strong>Bert (Vic's Glass)</strong>
+          <span style="color:var(--text-muted); font-size:0.85rem;">+1 613-438-5548</span>
+        </div>
+        <div class="contact-btns">
+          <a href="tel:+16134385548" class="contact-link link-call">Call Bert</a>
+          <a href="#" id="smsBertBtn" class="contact-link link-sms">SMS Update</a>
+        </div>
+      </div>
+
+      <div class="contact-row">
+        <div class="contact-info">
+          <strong>Kevin Clarke (Vic's Glass)</strong>
+          <span style="color:var(--text-muted); font-size:0.85rem;">+1 613-848-3549</span>
+        </div>
+        <div class="contact-btns">
+          <a href="tel:+16138483549" class="contact-link link-call">Call Kevin</a>
+          <a href="#" id="smsKevinBtn" class="contact-link link-sms">SMS Update</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Job Closeout Report</h2>
+      <textarea id="closeoutPreview" rows="8" readonly></textarea>
+      <button type="button" onclick="copyCloseoutReport()">Copy Closeout Report</button>
+    </div>
+
+    <div class="card">
+      <h2>AI Scanner Settings</h2>
+      <label class="field-label">Google AI Studio Gemini API Key</label>
+      <input type="password" id="geminiApiKey" placeholder="AIza... or AQ.Ab..." oninput="saveApiKey(this.value)">
+      <label class="field-label">Gemini Model</label>
+      <select id="geminiModel" onchange="saveModel(this.value)">
+        <option value="gemini-3.8-flash">gemini-3.8-flash (Recommended)</option>
+        <option value="gemini-3-flash-preview">gemini-3-flash-preview</option>
+        <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+      </select>
+      <button type="button" class="btn-secondary" onclick="testGeminiKey()">Test API Key</button>
+      <div id="apiTestStatus" class="status-box"></div>
+      <p style="font-size:0.8rem; color:var(--text-muted); margin:6px 0 0 0;">
+        Stored locally on your device. If one model returns a 404 or overload error, the scanner automatically tries the fallback model.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Job Management</h2>
+      <button type="button" class="btn-danger" onclick="deleteCurrentJob()">Delete Current Job</button>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button type="button" class="active" data-tab="tab-job" onclick="switchTab('tab-job', this)">
+    <span class="nav-icon">📋</span>
+    <span>Job</span>
+  </button>
+  <button type="button" data-tab="tab-checklist" onclick="switchTab('tab-checklist', this)">
+    <span class="nav-icon">✅</span>
+    <span>Checklist</span>
+  </button>
+  <button type="button" data-tab="tab-photos" onclick="switchTab('tab-photos', this)">
+    <span class="nav-icon">📷</span>
+    <span>Photos</span>
+  </button>
+  <button type="button" data-tab="tab-deficiencies" onclick="switchTab('tab-deficiencies', this)">
+    <span class="nav-icon">⚠️</span>
+    <span>Punch</span>
+  </button>
+  <button type="button" data-tab="tab-dispatch" onclick="switchTab('tab-dispatch', this)">
+    <span class="nav-icon">📲</span>
+    <span>Dispatch</span>
+  </button>
+</nav>
+
+
+<div id="appModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <h3 id="modalTitle">Modal</h3>
+    <div id="modalBody"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+      <button type="button" id="modalConfirmBtn">Confirm</button>
+    </div>
+  </div>
+</div>
+<div id="appToast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+  const STORAGE_KEY = 'install_mgmt_jobs_v3';
+  const ACTIVE_JOB_KEY = 'install_mgmt_active_id_v3';
+  const API_KEY_STORAGE = 'install_mgmt_gemini_key';
+  const MODEL_STORAGE = 'install_mgmt_gemini_model';
+
+  const DEFAULT_VGS_SECTIONS = [
+    {
+      section: 'Position & Fit',
+      items: [
+        'Window is centered in the opening',
+        'Window is level and plumb',
+        'Diagonal measurements match (window is square)',
+        'Proper shims used and trimmed'
+      ]
+    },
+    {
+      section: 'Fastening',
+      items: [
+        "Fasteners are installed per manufacturer's instructions",
+        'Screws/nails are properly seated (not overdriven or underdriven)',
+        'Fasteners are corrosion-resistant (if exterior)'
+      ]
+    },
+    {
+      section: 'Insulation & Air Sealing',
+      items: [
+        'Gap around frame is filled with minimal expanding foam or fiberglass',
+        'No overfilling or bowing of window frame',
+        'Interior air sealing is complete (no visible gaps or drafts)'
+      ]
+    },
+    {
+      section: 'Flashing & Waterproofing (New Construction)',
+      items: [
+        'Sill pan or flashing tape applied to the bottom and up jambs',
+        'Side flashing overlaps sill tape',
+        'Head flashing overlaps side flashing (shingle effect)',
+        'Flashing is firmly adhered, with no wrinkles or gaps'
+      ]
+    },
+    {
+      section: 'Caulking & Exterior Sealing',
+      items: [
+        'Exterior caulking applied where window meets siding or trim',
+        'Caulk bead is continuous, clean, and smoothed',
+        'No gaps around nailing flange or window perimeter'
+      ]
+    },
+    {
+      section: 'Functionality Check',
+      items: [
+        'Window opens, closes, and locks smoothly',
+        'Screens (if included) are installed and secure',
+        'Sash fits tightly with no visible daylight',
+        'Drainage weep holes are unobstructed'
+      ]
+    },
+    {
+      section: 'Finish Work',
+      items: [
+        'Interior trim/casing installed and secure',
+        'Nail holes, seams, and gaps filled and/or painted',
+        'Work area cleaned of debris and tools'
+      ]
+    },
+    {
+      section: 'Documentation (if needed)',
+      items: [
+        'Photos taken of flashing, insulation, and finished install (for warranty or inspection)',
+        'Window warranty registered (if required by manufacturer)',
+        'Installation notes or serial numbers recorded'
+      ]
+    }
+  ];
+
+  function buildDefaultVgsChecklist() {
+    const list = [];
+    DEFAULT_VGS_SECTIONS.forEach(sec => {
+      sec.items.forEach(text => {
+        list.push({ section: sec.section, text, done: false, na: false });
+      });
+    });
+    return list;
+  }
+
+  let jobs = [];
+  let activeJobId = null;
+  let memApiKey = '';
+  let memModel = 'gemini-3.8-flash';
+  let modalConfirmHandler = null;
+  let toastTimer = null;
+
+  function safeGetStorage(key, fallback = '') {
+    try {
+      const val = localStorage.getItem(key);
+      return val !== null ? val : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function safeSetStorage(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch (e) {
+      // Ignore storage errors in restricted environments
+    }
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('appToast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+  }
+
+  function openModal(title, bodyHtml, confirmLabel, onConfirm, isDanger = false) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalBody').innerHTML = bodyHtml;
+    const btn = document.getElementById('modalConfirmBtn');
+    btn.textContent = confirmLabel;
+    btn.className = isDanger ? 'btn-danger' : '';
+    modalConfirmHandler = onConfirm;
+    btn.onclick = () => {
+      if (modalConfirmHandler) modalConfirmHandler();
+    };
+    document.getElementById('appModal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('appModal').classList.remove('open');
+    modalConfirmHandler = null;
+  }
+
+  function createDefaultJob(name = 'New Installation Job') {
+    return {
+      id: 'job_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      workOrderNumber: '',
+      clientName: name,
+      clientAddress: '',
+      clientPhone: '',
+      status: 'Pending',
+      unitCount: '',
+      notes: '',
+      supplies: {
+        extCaulk: 'White',
+        trim: '',
+        intSealant: '',
+        foam: '',
+        shims: '',
+        blades: ''
+      },
+      units: [],
+      vgsChecklistVersion: 2,
+      vgsChecklist: buildDefaultVgsChecklist(),
+      photos: [],
+      deficiencies: []
+    };
+  }
+
+  function initApp() {
+    memApiKey = safeGetStorage(API_KEY_STORAGE, '');
+    memModel = safeGetStorage(MODEL_STORAGE, 'gemini-3.8-flash');
+    if (memModel === 'gemini-2.0-flash' || memModel === 'gemini-2.5-flash') {
+      memModel = 'gemini-3.8-flash';
+      safeSetStorage(MODEL_STORAGE, memModel);
+    }
+    document.getElementById('geminiApiKey').value = memApiKey;
+    document.getElementById('geminiModel').value = memModel;
+
+    try {
+      const rawJobs = safeGetStorage(STORAGE_KEY, '');
+      jobs = rawJobs ? JSON.parse(rawJobs) : [];
+    } catch (e) {
+      jobs = [];
+    }
+
+    if (!Array.isArray(jobs) || jobs.length === 0) {
+      const initial = createDefaultJob('Sample Job');
+      jobs = [initial];
+    }
+
+    jobs.forEach(j => {
+      if (j.vgsChecklistVersion !== 2 || !Array.isArray(j.vgsChecklist) || !j.vgsChecklist[0]?.section) {
+        j.vgsChecklistVersion = 2;
+        j.vgsChecklist = buildDefaultVgsChecklist();
+      }
+    });
+
+    activeJobId = safeGetStorage(ACTIVE_JOB_KEY, '');
+    if (!jobs.some(j => j.id === activeJobId)) {
+      activeJobId = jobs[0].id;
+    }
+
+    saveState();
+    renderAll();
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(jobs));
+      localStorage.setItem(ACTIVE_JOB_KEY, activeJobId);
+    } catch (err) {
+      showScannerStatus('Storage limit reached on device. Delete old job photos to free up space.', 'error');
+    }
+  }
+
+  function getActiveJob() {
+    return jobs.find(j => j.id === activeJobId) || jobs[0];
+  }
+
+  function saveApiKey(val) {
+    memApiKey = val.trim();
+    safeSetStorage(API_KEY_STORAGE, memApiKey);
+    const inlineEl = document.getElementById('inlineApiKeyInput');
+    if (inlineEl && inlineEl.value !== memApiKey) inlineEl.value = memApiKey;
+  }
+
+  function saveInlineApiKey() {
+    const val = (document.getElementById('inlineApiKeyInput').value || '').trim();
+    if (!val) {
+      showToast('Paste a Google AI Studio key (AIza...) first.');
+      return;
+    }
+    saveApiKey(val);
+    document.getElementById('geminiApiKey').value = val;
+    document.getElementById('inlineKeyBox').style.display = 'none';
+    showScannerStatus('API key saved! Tap "Scan Paperwork (Photo / PDF)" again to scan.', 'success');
+  }
+
+  function saveModel(val) {
+    memModel = val;
+    safeSetStorage(MODEL_STORAGE, memModel);
+  }
+
+  function switchTab(tabId, btnEl) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('nav.bottom-nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    if (btnEl) btnEl.classList.add('active');
+    if (tabId === 'tab-dispatch') {
+      updateDispatchAndReport();
+    }
+  }
+
+  function switchJob(jobId) {
+    activeJobId = jobId;
+    saveState();
+    renderAll();
+  }
+
+  function createNewJob() {
+    openModal(
+      'New Installation Job',
+      '<label class="field-label">Client or Project Name</label><input type="text" id="modalJobName" value="New Job" placeholder="Client Name">',
+      'Create Job',
+      () => {
+        const name = (document.getElementById('modalJobName').value || '').trim() || 'Untitled Job';
+        const newJob = createDefaultJob(name);
+        jobs.unshift(newJob);
+        activeJobId = newJob.id;
+        saveState();
+        renderAll();
+        closeModal();
+        showToast('Created job: ' + name);
+      }
+    );
+  }
+
+  function deleteCurrentJob() {
+    if (jobs.length <= 1) {
+      showToast('At least one job must remain. Clear fields or create a new job first.');
+      return;
+    }
+    const job = getActiveJob();
+    const label = `${job.workOrderNumber ? 'WO #' + job.workOrderNumber + ' - ' : ''}${job.clientName}`;
+    openModal(
+      'Delete Job',
+      `<p style="margin:0; font-size:0.92rem; color:var(--text-main);">Delete job <strong>${escapeHtml(label)}</strong>? This cannot be undone.</p>`,
+      'Delete',
+      () => {
+        jobs = jobs.filter(j => j.id !== activeJobId);
+        activeJobId = jobs[0].id;
+        saveState();
+        renderAll();
+        closeModal();
+        showToast('Job deleted.');
+      },
+      true
+    );
+  }
+
+  function updateCurrentJobField(field, value) {
+    const job = getActiveJob();
+    job[field] = value;
+    saveState();
+    renderJobSwitcher();
+    updateProgressAndLinks();
+  }
+
+  function updateSupply(key, value) {
+    const job = getActiveJob();
+    if (!job.supplies) job.supplies = {};
+    job.supplies[key] = value;
+    saveState();
+  }
+
+  function renderAll() {
+    renderJobSwitcher();
+    const job = getActiveJob();
+
+    document.getElementById('workOrderNumber').value = job.workOrderNumber || '';
+    document.getElementById('jobStatus').value = job.status || 'Pending';
+    document.getElementById('clientName').value = job.clientName || '';
+    document.getElementById('clientAddress').value = job.clientAddress || '';
+    document.getElementById('clientPhone').value = job.clientPhone || '';
+    document.getElementById('unitCount').value = job.unitCount || '';
+    document.getElementById('jobNotes').value = job.notes || '';
+
+    const s = job.supplies || {};
+    document.getElementById('supplyExtCaulk').value = s.extCaulk || 'White';
+    document.getElementById('supplyTrim').value = s.trim || '';
+    document.getElementById('supplyIntSealant').value = s.intSealant || '';
+    document.getElementById('supplyFoam').value = s.foam || '';
+    document.getElementById('supplyShims').value = s.shims || '';
+    document.getElementById('supplyBlades').value = s.blades || '';
+
+    renderUnitChecklist();
+    renderVgsChecklist();
+    renderPhotos();
+    renderDeficiencies();
+    updateProgressAndLinks();
+  }
+
+  function renderJobSwitcher() {
+    const select = document.getElementById('jobSwitcher');
+    select.innerHTML = jobs.map(j => {
+      const woPrefix = j.workOrderNumber ? `[WO #${j.workOrderNumber}] ` : '';
+      const label = `${woPrefix}${j.clientName || 'Untitled'} (${j.status})`;
+      return `<option value="${j.id}" ${j.id === activeJobId ? 'selected' : ''}>${escapeHtml(label)}</option>`;
+    }).join('');
+  }
+
+  function renderUnitChecklist() {
+    const job = getActiveJob();
+    const container = document.getElementById('unitChecklistContainer');
+    if (!job.units || job.units.length === 0) {
+      container.innerHTML = `<p style="color:var(--text-muted); font-size:0.88rem; margin:0;">No unit line items yet. Scan paperwork or tap "+ Add Unit".</p>`;
+      return;
+    }
+
+    container.innerHTML = job.units.map((u, idx) => `
+      <div class="checklist-item">
+        <input type="checkbox" ${u.done ? 'checked' : ''} onchange="toggleUnit(${idx}, this.checked)">
+        <div class="unit-details ${u.done ? 'done-text' : ''}">
+          <div class="unit-title">${escapeHtml(u.tag || 'Unit ' + (idx + 1))} — ${escapeHtml(u.type || 'Window/Door')}</div>
+          <div class="unit-meta">
+            ${u.dimensions ? 'Size: ' + escapeHtml(u.dimensions) + ' | ' : ''}
+            ${escapeHtml(u.notes || '')}
+          </div>
+        </div>
+        <button type="button" class="btn-danger btn-sm" onclick="removeUnit(${idx})">✕</button>
+      </div>
+    `).join('');
+  }
+
+  function toggleUnit(idx, checked) {
+    const job = getActiveJob();
+    job.units[idx].done = checked;
+    saveState();
+    renderUnitChecklist();
+    updateProgressAndLinks();
+  }
+
+  function removeUnit(idx) {
+    const job = getActiveJob();
+    job.units.splice(idx, 1);
+    saveState();
+    renderUnitChecklist();
+    updateProgressAndLinks();
+  }
+
+  function addManualUnit() {
+    openModal(
+      'Add Window / Door Unit',
+      `
+        <label class="field-label">Opening Tag / Location</label>
+        <input type="text" id="modalUnitTag" placeholder="e.g., W1 - Living Room">
+        <label class="field-label">Unit Type</label>
+        <input type="text" id="modalUnitType" value="Window" placeholder="Casement, Patio Door...">
+        <label class="field-label">Dimensions</label>
+        <input type="text" id="modalUnitDims" placeholder="e.g., 36x48">
+        <label class="field-label">Specs / Notes</label>
+        <input type="text" id="modalUnitNotes" placeholder="Color, Low-E, grids...">
+      `,
+      'Add Unit',
+      () => {
+        const tag = (document.getElementById('modalUnitTag').value || '').trim();
+        if (!tag) {
+          showToast('Please enter an opening tag or location.');
+          return;
+        }
+        const type = (document.getElementById('modalUnitType').value || '').trim() || 'Window';
+        const dimensions = (document.getElementById('modalUnitDims').value || '').trim();
+        const notes = (document.getElementById('modalUnitNotes').value || '').trim();
+        const job = getActiveJob();
+        job.units.push({ tag, type, dimensions, notes, done: false });
+        if (!job.unitCount) job.unitCount = job.units.length;
+        document.getElementById('unitCount').value = job.unitCount;
+        saveState();
+        renderUnitChecklist();
+        updateProgressAndLinks();
+        closeModal();
+      }
+    );
+  }
+
+  function renderVgsChecklist() {
+    const job = getActiveJob();
+    const container = document.getElementById('vgsChecklistContainer');
+    const grouped = [];
+    const seen = {};
+
+    job.vgsChecklist.forEach((step, idx) => {
+      const secName = step.section || 'Checklist';
+      if (!seen[secName]) {
+        seen[secName] = { section: secName, items: [] };
+        grouped.push(seen[secName]);
+      }
+      seen[secName].items.push({ ...step, idx });
+    });
+
+    container.innerHTML = grouped.map(group => {
+      const allNa = group.items.every(it => it.na);
+      const secLiteral = escapeHtml(group.section).replace(/'/g, '&#39;');
+      const itemsHtml = group.items.map(it => `
+        <label class="checklist-item ${allNa ? 'vgs-section-na' : ''}">
+          <input type="checkbox" ${it.done ? 'checked' : ''} ${allNa ? 'disabled' : ''} onchange="toggleVgsStep(${it.idx}, this.checked)">
+          <span class="${it.done || allNa ? 'done-text' : ''}" style="font-size:0.9rem;">${escapeHtml(it.text)}</span>
+        </label>
+      `).join('');
+
+      return `
+        <div class="vgs-section-header">
+          <span class="vgs-section-title">${escapeHtml(group.section)}</span>
+          <button type="button" class="btn-na ${allNa ? 'active' : ''}" onclick="toggleVgsSectionNa('${secLiteral}')">${allNa ? 'N/A ✓' : 'Mark N/A'}</button>
+        </div>
+        ${itemsHtml}
+      `;
+    }).join('');
+  }
+
+  function toggleVgsSectionNa(sectionName) {
+    const job = getActiveJob();
+    const matching = job.vgsChecklist.filter(s => s.section === sectionName);
+    const makeNa = !matching.every(s => s.na);
+    matching.forEach(s => {
+      s.na = makeNa;
+      if (makeNa) s.done = false;
+    });
+    saveState();
+    renderVgsChecklist();
+    updateProgressAndLinks();
+  }
+
+  function toggleVgsStep(idx, checked) {
+    const job = getActiveJob();
+    job.vgsChecklist[idx].done = checked;
+    if (checked) job.vgsChecklist[idx].na = false;
+    saveState();
+    renderVgsChecklist();
+    updateProgressAndLinks();
+  }
+
+  /* Photo Compression & Storage */
+  async function handlePhotoUpload(event) {
+    const files = Array.from(event.target.files || []);
+    if (files.length === 0) return;
+    const category = document.getElementById('photoCategory').value;
+    const job = getActiveJob();
+    let added = 0;
+
+    for (let i = 0; i < files.length; i++) {
+      try {
+        const dataUrl = await compressImageFile(files[i], 1024, 0.72);
+        job.photos.push({
+          id: 'ph_' + Date.now() + '_' + i,
+          category,
+          dataUrl,
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+        added += 1;
+      } catch (err) {
+        showToast('Skipped a photo: ' + err.message);
+      }
+    }
+
+    if (added > 0) {
+      saveState();
+      renderPhotos();
+      showToast(`Added ${added} ${category} photo${added > 1 ? 's' : ''}.`);
+    }
+    event.target.value = '';
+  }
+
+  function renderPhotos() {
+    const job = getActiveJob();
+    const count = (job.photos || []).length;
+    const badge = document.getElementById('photoCountBadge');
+    if (badge) badge.textContent = `${count} saved`;
+    const grid = document.getElementById('photoGrid');
+    if (!job.photos || job.photos.length === 0) {
+      grid.innerHTML = '';
+      return;
+    }
+    grid.innerHTML = job.photos.map((p, idx) => `
+      <div class="photo-card">
+        <img src="${p.dataUrl}" alt="${escapeHtml(p.category)}">
+        <div class="photo-footer">
+          <span class="badge badge-${p.category.toLowerCase()}">${escapeHtml(p.category)} • ${escapeHtml(p.timestamp)}</span>
+          <button type="button" class="btn-danger btn-sm" onclick="deletePhoto(${idx})">✕</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function deletePhoto(idx) {
+    const job = getActiveJob();
+    job.photos.splice(idx, 1);
+    saveState();
+    renderPhotos();
+  }
+
+  /* Deficiencies */
+  function addDeficiency() {
+    const textEl = document.getElementById('newDefText');
+    const sevEl = document.getElementById('newDefSeverity');
+    const text = textEl.value.trim();
+    if (!text) return;
+
+    const job = getActiveJob();
+    job.deficiencies.push({
+      id: 'def_' + Date.now(),
+      text,
+      severity: sevEl.value,
+      status: 'Logged',
+      createdAt: new Date().toLocaleDateString()
+    });
+    textEl.value = '';
+    saveState();
+    renderDeficiencies();
+    updateProgressAndLinks();
+  }
+
+  function cycleDeficiencyStatus(idx) {
+    const order = ['Logged', 'In Progress', 'Resolved'];
+    const job = getActiveJob();
+    const current = job.deficiencies[idx].status || 'Logged';
+    const next = order[(order.indexOf(current) + 1) % order.length];
+    job.deficiencies[idx].status = next;
+    saveState();
+    renderDeficiencies();
+    updateProgressAndLinks();
+  }
+
+  function deleteDeficiency(idx) {
+    const job = getActiveJob();
+    job.deficiencies.splice(idx, 1);
+    saveState();
+    renderDeficiencies();
+    updateProgressAndLinks();
+  }
+
+  function renderDeficiencies() {
+    const job = getActiveJob();
+    const list = document.getElementById('deficiencyList');
+    if (!job.deficiencies || job.deficiencies.length === 0) {
+      list.innerHTML = `<p style="color:var(--text-muted); font-size:0.88rem; margin:0;">No deficiencies logged.</p>`;
+      return;
+    }
+
+    list.innerHTML = job.deficiencies.map((d, idx) => `
+      <div class="deficiency-item">
+        <div class="def-header">
+          <span class="badge badge-${d.severity}">${escapeHtml(d.severity)}</span>
+          <span style="font-size:0.8rem; color:var(--accent-amber); font-weight:700;">Status: ${escapeHtml(d.status)}</span>
+        </div>
+        <div style="font-size:0.92rem;">${escapeHtml(d.text)}</div>
+        <div class="def-actions">
+          <button type="button" class="btn-secondary btn-sm" onclick="cycleDeficiencyStatus(${idx})">Advance Status</button>
+          <button type="button" class="btn-danger btn-sm" onclick="deleteDeficiency(${idx})">Delete</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  /* Progress, SMS & Closeout Report */
+  function calculateProgress(job) {
+    const unitTotal = job.units ? job.units.length : 0;
+    const unitDone = job.units ? job.units.filter(u => u.done).length : 0;
+    const activeVgs = job.vgsChecklist ? job.vgsChecklist.filter(s => !s.na) : [];
+    const vgsTotal = activeVgs.length;
+    const vgsDone = activeVgs.filter(s => s.done).length;
+    const total = unitTotal + vgsTotal;
+    if (total === 0) return 0;
+    return Math.round(((unitDone + vgsDone) / total) * 100);
+  }
+
+  function updateProgressAndLinks() {
+    const job = getActiveJob();
+    const pct = calculateProgress(job);
+    document.getElementById('headerProgress').textContent = `${pct}% Done`;
+    updateDispatchAndReport();
+  }
+
+  function updateDispatchAndReport() {
+    const job = getActiveJob();
+    const pct = calculateProgress(job);
+    const woStr = job.workOrderNumber ? `Order #${job.workOrderNumber}` : 'No Order #';
+    const unitDone = job.units ? job.units.filter(u => u.done).length : 0;
+    const unitTotal = job.units ? job.units.length : (job.unitCount || 0);
+    const openDefs = (job.deficiencies || []).filter(d => d.status !== 'Resolved').length;
+
+    const smsBody = `Install Update - ${woStr} (${job.clientName || 'Client'}): Status ${job.status}, ${pct}% complete (${unitDone}/${unitTotal} units). Open punch items: ${openDefs}.`;
+    const encodedSms = encodeURIComponent(smsBody);
+
+    document.getElementById('smsBertBtn').href = `sms:+16134385548?body=${encodedSms}`;
+    document.getElementById('smsKevinBtn').href = `sms:+16138483549?body=${encodedSms}`;
+
+    const reportLines = [
+      `INSTALLATION CLOSEOUT REPORT`,
+      `Work Order / Order #: ${job.workOrderNumber || 'N/A'}`,
+      `Client: ${job.clientName || 'N/A'}`,
+      `Address: ${job.clientAddress || 'N/A'}`,
+      `Status: ${job.status} (${pct}% Complete)`,
+      `Units Installed: ${unitDone} / ${unitTotal}`,
+      `Photos Logged: ${(job.photos || []).length}`,
+      ``,
+      `DEFICIENCIES / PUNCH LIST:`,
+      ...(job.deficiencies && job.deficiencies.length > 0
+        ? job.deficiencies.map(d => `- [${d.status}] (${d.severity}) ${d.text}`)
+        : ['- None']),
+      ``,
+      `NOTES:`,
+      job.notes || 'None'
+    ];
+    document.getElementById('closeoutPreview').value = reportLines.join('\n');
+  }
+
+  function copyCloseoutReport() {
+    const el = document.getElementById('closeoutPreview');
+    el.select();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(el.value).then(() => {
+        showToast('Closeout report copied to clipboard.');
+      }).catch(() => {
+        document.execCommand('copy');
+        showToast('Closeout report copied.');
+      });
+    } else {
+      document.execCommand('copy');
+      showToast('Closeout report copied.');
+    }
+  }
+
+  /* =========================================================
+     AI DOCUMENT READER (ORDER NUMBER -> WORK ORDER NUMBER)
+     ========================================================= */
+  function showScannerStatus(message, type) {
+    const box = document.getElementById('scannerStatus');
+    box.className = 'status-box ' + type;
+    box.textContent = message;
+  }
+
+  async function postGeminiPayload(apiKey, modelName, payload, timeoutMs = 45000) {
+    const cleanKey = apiKey.trim();
+    const encodedModel = encodeURIComponent(modelName);
+    const encodedKey = encodeURIComponent(cleanKey);
+    const surfaces = [
+      {
+        name: 'AI Studio',
+        url: `https://generativelanguage.googleapis.com/v1beta/models/${encodedModel}:generateContent?key=${encodedKey}`
+      },
+      {
+        name: 'Vertex Express',
+        url: `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodedModel}:generateContent?key=${encodedKey}`
+      }
+    ];
+
+    let lastErr = null;
+    for (let i = 0; i < surfaces.length; i++) {
+      const surface = surfaces[i];
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      let response;
+      try {
+        response = await fetch(surface.url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+      } catch (fetchErr) {
+        clearTimeout(timer);
+        if (fetchErr && fetchErr.name === 'AbortError') {
+          const timeoutErr = new Error(`[${surface.name} / ${modelName}] Request timed out after ${Math.round(timeoutMs / 1000)}s. Try a clearer or smaller photo.`);
+          timeoutErr.status = 408;
+          throw timeoutErr;
+        }
+        throw fetchErr;
+      }
+      clearTimeout(timer);
+
+      if (response.ok) {
+        return await response.json();
+      }
+
+      const errJson = await response.json().catch(() => ({}));
+      const msg = errJson.error?.message || `${response.status} ${response.statusText}`;
+      const err = new Error(`[${surface.name} / ${modelName} HTTP ${response.status}] ${msg}`);
+      err.status = response.status;
+      lastErr = err;
+
+      // If 401/403 on AI Studio (common with Vertex Express AQ. keys), try Vertex Express surface
+      if (i === 0 && (response.status === 401 || response.status === 403)) {
+        continue;
+      }
+      throw err;
+    }
+    throw lastErr;
+  }
+
+  async function testGeminiKey() {
+    const box = document.getElementById('apiTestStatus');
+    const apiKey = (document.getElementById('geminiApiKey').value || memApiKey || safeGetStorage(API_KEY_STORAGE, '')).trim();
+    if (!apiKey) {
+      box.className = 'status-box error';
+      box.textContent = 'Paste your Gemini API key (AIza... or AQ....) above first.';
+      return;
+    }
+    const modelName = document.getElementById('geminiModel').value || memModel || 'gemini-3.8-flash';
+    box.className = 'status-box info';
+    box.textContent = `Testing key with ${modelName}...`;
+    try {
+      await postGeminiPayload(apiKey, modelName, {
+        contents: [{ role: 'user', parts: [{ text: 'Reply with OK' }] }]
+      });
+      box.className = 'status-box success';
+      box.textContent = `API key works with ${modelName}!`;
+    } catch (err) {
+      box.className = 'status-box error';
+      box.textContent = `Key test failed: ${err.message}`;
+    }
+  }
+
+  async function handlePaperworkUpload(event) {
+    const files = Array.from(event.target.files || []);
+    if (files.length === 0) return;
+
+    const apiKey = (document.getElementById('geminiApiKey').value || memApiKey || safeGetStorage(API_KEY_STORAGE, '')).trim();
+    if (!apiKey) {
+      showScannerStatus('Missing Gemini API Key. Paste your Google AI Studio key (AIza... or AQ...) below, or in the Dispatch tab.', 'error');
+      document.getElementById('inlineKeyBox').style.display = 'block';
+      event.target.value = '';
+      return;
+    }
+
+    const oversized = files.find(f => f.size > 15 * 1024 * 1024);
+    if (oversized) {
+      showScannerStatus(`"${oversized.name}" is over 15 MB. Please upload smaller PDFs or photos.`, 'error');
+      event.target.value = '';
+      return;
+    }
+
+    const appendMode = document.getElementById('appendUnitsToggle')?.checked ?? true;
+    const preferredModel = document.getElementById('geminiModel').value || memModel || safeGetStorage(MODEL_STORAGE, 'gemini-3.8-flash');
+    const modelsToTry = Array.from(new Set([preferredModel, 'gemini-3.8-flash', 'gemini-3-flash-preview', 'gemini-2.5-flash']));
+    const scanBtn = document.getElementById('scanPaperworkBtn');
+    let elapsedSec = 0;
+    let currentStepMsg = 'Preparing document...';
+    if (scanBtn) {
+      scanBtn.disabled = true;
+      scanBtn.textContent = 'Scanning...';
+    }
+    const progressTicker = setInterval(() => {
+      elapsedSec += 1;
+      showScannerStatus(`${currentStepMsg} (${elapsedSec}s)`, 'info');
+    }, 1000);
+
+    try {
+      const job = getActiveJob();
+      if (!appendMode) {
+        job.units = [];
+      }
+
+      let totalUnitsAdded = 0;
+      let foundOrder = job.workOrderNumber || '';
+
+      for (let fileIdx = 0; fileIdx < files.length; fileIdx++) {
+        const file = files[fileIdx];
+        const pageLabel = files.length > 1 ? `page ${fileIdx + 1} of ${files.length}` : 'document';
+        currentStepMsg = `Preparing ${pageLabel} for AI extraction...`;
+        showScannerStatus(currentStepMsg, 'info');
+
+        let base64Data = '';
+        let mimeType = file.type;
+
+        if (!mimeType) {
+          if (file.name.toLowerCase().endsWith('.pdf')) {
+            mimeType = 'application/pdf';
+          } else if (file.name.toLowerCase().endsWith('.png')) {
+            mimeType = 'image/png';
+          } else {
+            mimeType = 'image/jpeg';
+          }
+        }
+
+        if (mimeType === 'application/pdf') {
+          base64Data = await fileToBase64(file);
+        } else {
+          const compressedDataUrl = await compressImageFile(file, 1280, 0.78);
+          mimeType = 'image/jpeg';
+          base64Data = compressedDataUrl.split(',')[1];
+        }
+
+        currentStepMsg = `Reading ${pageLabel} & extracting Order # + unit specs...`;
+        showScannerStatus(currentStepMsg, 'info');
+
+        let extracted = null;
+        let lastError = null;
+
+        for (const modelName of modelsToTry) {
+          try {
+            extracted = await callGeminiDocumentReader(apiKey, modelName, mimeType, base64Data);
+            if (extracted) break;
+          } catch (err) {
+            lastError = err;
+            const status = err.status || 0;
+            const msg = String(err.message || '').toLowerCase();
+            const retryable = status === 404 || status === 429 || status === 500 || status === 503 || msg.includes('not found') || msg.includes('overloaded');
+            if (!retryable) {
+              throw err;
+            }
+          }
+        }
+
+        if (!extracted) {
+          throw lastError || new Error(`Failed to extract data from ${pageLabel}.`);
+        }
+
+        const orderNumber = (extracted.orderNumber || extracted.workOrderNumber || '').toString().trim();
+        if (orderNumber && (!job.workOrderNumber || fileIdx === 0)) {
+          job.workOrderNumber = orderNumber;
+          foundOrder = orderNumber;
+        }
+
+        if (extracted.clientName && extracted.clientName.trim() && (!job.clientName || job.clientName === 'Sample Job' || job.clientName === 'New Job' || job.clientName === 'Untitled Job')) {
+          job.clientName = extracted.clientName.trim();
+        }
+        if (extracted.clientAddress && extracted.clientAddress.trim() && !job.clientAddress) {
+          job.clientAddress = extracted.clientAddress.trim();
+        }
+        if (extracted.clientPhone && extracted.clientPhone.trim() && !job.clientPhone) {
+          job.clientPhone = extracted.clientPhone.trim();
+        }
+
+        if (Array.isArray(extracted.units) && extracted.units.length > 0) {
+          const existingCount = job.units.length;
+          const mappedUnits = extracted.units.map((u, i) => ({
+            tag: (u.tag || `Unit ${existingCount + i + 1}`).toString().trim(),
+            type: (u.type || 'Window/Door').toString().trim(),
+            dimensions: (u.dimensions || '').toString().trim(),
+            notes: (u.notes || '').toString().trim(),
+            done: false
+          }));
+          job.units.push(...mappedUnits);
+          totalUnitsAdded += mappedUnits.length;
+        }
+      }
+
+      job.unitCount = job.units.length;
+      saveState();
+      renderAll();
+
+      const woMsg = foundOrder ? `Order # "${foundOrder}"` : 'No Order # found';
+      showScannerStatus(`Scanned ${files.length} file${files.length > 1 ? 's' : ''}! ${woMsg}. Added ${totalUnitsAdded} unit${totalUnitsAdded === 1 ? '' : 's'} (${job.units.length} total).`, 'success');
+    } catch (err) {
+      console.error('Paperwork scan failed:', err);
+      showScannerStatus(`Scanner Error: ${err.message}`, 'error');
+    } finally {
+      clearInterval(progressTicker);
+      if (scanBtn) {
+        scanBtn.disabled = false;
+        scanBtn.textContent = 'Scan Paperwork (Photos / PDFs)';
+      }
+      event.target.value = '';
+    }
+  }
+
+  async function callGeminiDocumentReader(apiKey, modelName, mimeType, base64Data) {
+
+    const promptText = `
+You are an expert window and door installation paperwork parser.
+Extract the job header information and every window or door unit line item from this document.
+
+CRITICAL INSTRUCTION FOR WORK ORDER / ORDER NUMBER:
+- Locate the Order Number (labeled "Order #", "Order No.", "Order Number", "Sales Order", or "Work Order #").
+- Put that exact Order Number into BOTH "orderNumber" and "workOrderNumber".
+- Always use the Order Number, NOT the PO / Purchase Order number, quote number, or batch number.
+
+Return ONLY a raw JSON object with this exact structure (no markdown code fences, no extra text):
+{
+  "orderNumber": "string",
+  "workOrderNumber": "string",
+  "clientName": "string",
+  "clientAddress": "string",
+  "clientPhone": "string",
+  "units": [
+    {
+      "tag": "string (opening tag, room location, or line number e.g. W1, Living Room)",
+      "type": "string (e.g. Casement, Double Hung, Slider, Patio Door, Entry Door)",
+      "dimensions": "string (width x height)",
+      "notes": "string (frame color, glass/Low-E, grilles, brickmould, jamb depth)"
+    }
+  ]
+}
+`;
+
+    const payload = {
+      contents: [
+        {
+          role: 'user',
+          parts: [
+            { text: promptText },
+            {
+              inlineData: {
+                mimeType: mimeType,
+                data: base64Data
+              }
+            }
+          ]
+        }
+      ],
+      generationConfig: {
+        temperature: 0.1,
+        responseMimeType: 'application/json'
+      }
+    };
+
+    const result = await postGeminiPayload(apiKey, modelName, payload);
+    const parts = result.candidates?.[0]?.content?.parts || [];
+    const rawText = parts.filter(p => p && p.text && !p.thought).map(p => p.text).join('\n').trim() || parts[0]?.text || '';
+    if (!rawText) {
+      throw new Error('The AI returned an empty response. Try a clearer photo of the paperwork.');
+    }
+
+    // Strip markdown fences and extract JSON object cleanly
+    let cleaned = rawText
+      .replace(/^```json\s*/i, '')
+      .replace(/^```\s*/i, '')
+      .replace(/\s*```$/i, '')
+      .trim();
+    const jsonMatch = cleaned.match(/\{[\s\S]*\}/);
+    if (jsonMatch) {
+      cleaned = jsonMatch[0];
+    }
+
+    try {
+      return JSON.parse(cleaned);
+    } catch (parseErr) {
+      throw new Error('Could not parse AI response as JSON. Try scanning again.');
+    }
+  }
+
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = reader.result;
+        const base64 = result.split(',')[1];
+        resolve(base64);
+      };
+      reader.onerror = () => reject(new Error('Failed to read file from device.'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function compressImageFile(file, maxDimension, quality) {
+    return new Promise((resolve, reject) => {
+      const objectUrl = URL.createObjectURL(file);
+      const img = new Image();
+      let settled = false;
+      const timer = setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        URL.revokeObjectURL(objectUrl);
+        reject(new Error('Image took too long to decode. Try a JPEG/PNG photo.'));
+      }, 15000);
+
+      img.onload = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try {
+          let width = img.width;
+          let height = img.height;
+          if (width > maxDimension || height > maxDimension) {
+            if (width > height) {
+              height = Math.round((height * maxDimension) / width);
+              width = maxDimension;
+            } else {
+              width = Math.round((width * maxDimension) / height);
+              height = maxDimension;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          URL.revokeObjectURL(objectUrl);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        } catch (err) {
+          URL.revokeObjectURL(objectUrl);
+          reject(err);
+        }
+      };
+      img.onerror = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        URL.revokeObjectURL(objectUrl);
+        reject(new Error('Unsupported or invalid image file.'));
+      };
+      img.src = objectUrl;
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  window.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>
